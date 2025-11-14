@@ -1,0 +1,37 @@
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #0a0a0a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.circle {
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, #00ffff, #0077ff);
+  border-radius: 50%;
+  position: absolute;
+
+  /* 2 combined animations */
+  animation: moveAround 10s ease-in-out infinite alternate,
+             spin 5s linear infinite;
+}
+
+/* Move inside & slightly outside the screen */
+@keyframes moveAround {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(110vw, 10vh); }   /* right side bahar thoda */
+  40%  { transform: translate(10vw, 110vh); }   /* bottom bahar */
+  60%  { transform: translate(-20vw, 60vh); }   /* left bahar thoda */
+  80%  { transform: translate(50vw, -10vh); }   /* top ke bahar thoda */
+  100% { transform: translate(0, 0); }
+}
+
+/* Self rotation (spinning) */
+@keyframes spin {
+  from { rotate: 0deg; }
+  to   { rotate: 360deg; }
+}
